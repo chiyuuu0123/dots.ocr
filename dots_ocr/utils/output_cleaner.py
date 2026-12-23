@@ -479,7 +479,7 @@ class OutputCleaner:
                     traceback.print_exc()
         
         save_path = jsonl_path.replace('.jsonl', '_filtered.jsonl')
-        with open(save_path, 'w') as w:
+        with open(save_path, 'w', encoding='utf-8') as w:
             for data in datas:
                 w.write(json.dumps(data, ensure_ascii=False) + '\n')
         print(f"✅ Saved cleaned data to: {save_path}")
